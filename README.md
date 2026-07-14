@@ -37,6 +37,18 @@ pip install gspread google-auth
 
 `credentials/` と `config.local.json` は `.gitignore` 済み。**コミットに含めないこと。**
 
+### 環境変数での設定(Claude Code on the web などファイルを置けない環境向け)
+
+`config.local.json` / キーファイルの代わりに環境変数でも設定できる:
+
+| 環境変数 | 内容 |
+|---|---|
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | サービスアカウント JSON キーの中身を丸ごと |
+| `SPREADSHEET_ID` | 対象スプレッドシートの ID |
+
+優先順位: spreadsheet_id は `--spreadsheet-id` > `config.local.json` > `SPREADSHEET_ID`。
+認証キーは `GOOGLE_SERVICE_ACCOUNT_JSON` があればファイルより優先。
+
 ## 使い方
 
 ```bash
