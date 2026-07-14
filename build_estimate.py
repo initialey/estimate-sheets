@@ -37,13 +37,16 @@ MASTER = [
     {"no": 3,  "item": "TOPページデザイン",                 "unit": "頁", "price": 150000, "note": "PC・スマホ両対応デザイン"},
     {"no": 4,  "item": "下層ページデザイン",                 "unit": "頁", "price": 60000,  "note": "テンプレート単位。同一レイアウト流用時は数量を圧縮可"},
     {"no": 5,  "item": "TOPページコーディング",             "unit": "頁", "price": 80000,  "note": "レスポンシブ対応込み"},
-    {"no": 6,  "item": "下層ページコーディング",             "unit": "頁", "price": 40000,  "note": "レスポンシブ対応込み"},
-    {"no": 7,  "item": "WordPress構築(お知らせCMS)",       "unit": "式", "price": 150000, "note": "お知らせ一覧・詳細の投稿機能、テーマ組み込み"},
-    {"no": 8,  "item": "フォーム実装(ファイル添付対応)",   "unit": "本", "price": 80000,  "note": "確認画面・自動返信メール・添付アップロード込み"},
-    {"no": 9,  "item": "図解・流れ図制作",                   "unit": "点", "price": 20000,  "note": "応募から実施までの流れ図など"},
-    {"no": 10, "item": "スマホ固定ナビゲーション実装",       "unit": "式", "price": 30000,  "note": "フッター固定の電話・フォームボタン"},
-    {"no": 11, "item": "テスト・検証・公開作業",             "unit": "式", "price": 50000,  "note": "ブラウザ・実機検証、サーバーアップ、リダイレクト設定"},
-    {"no": 12, "item": "サーバー・ドメイン初期設定",         "unit": "式", "price": 30000,  "note": "DNS設定、SSL化など(不要なら数量0に)"},
+    {"no": 6,  "item": "下層ページコーディング(長め)",       "unit": "頁", "price": 40000,  "note": "コンテンツ量の多いページ。レスポンシブ対応込み"},
+    {"no": 7,  "item": "下層ページコーディング(中くらい)",   "unit": "頁", "price": 30000,  "note": "中規模ページ。レスポンシブ対応込み"},
+    {"no": 8,  "item": "下層ページコーディング(簡単)",       "unit": "頁", "price": 20000,  "note": "一覧・詳細など軽量ページ。レスポンシブ対応込み"},
+    {"no": 9,  "item": "WordPress導入(基本構築)",           "unit": "式", "price": 50000,  "note": "WP本体インストール、テーマ組み込み、基本設定"},
+    {"no": 10, "item": "お知らせCMS",                       "unit": "式", "price": 30000,  "note": "お知らせ一覧・詳細の投稿機能"},
+    {"no": 11, "item": "フォーム実装(ファイル添付対応)",   "unit": "本", "price": 50000,  "note": "確認画面・自動返信メール・添付アップロード込み"},
+    {"no": 12, "item": "図解・流れ図制作",                   "unit": "点", "price": 20000,  "note": "応募から実施までの流れ図など"},
+    {"no": 13, "item": "スマホ固定ナビゲーション実装",       "unit": "式", "price": 30000,  "note": "フッター固定の電話・フォームボタン"},
+    {"no": 14, "item": "テスト・検証・公開作業",             "unit": "式", "price": 50000,  "note": "ブラウザ・実機検証、サーバーアップ、リダイレクト設定"},
+    {"no": 15, "item": "サーバー・ドメイン初期設定",         "unit": "式", "price": 30000,  "note": "DNS設定、SSL化など(不要なら数量0に)"},
 ]
 
 PLAN_A = {
@@ -51,14 +54,17 @@ PLAN_A = {
     "title": "概算見積もり【A案:ターゲット別・実利訴求プラン(成果最大化型)】",
     "pages": 8,
     "forms": 1,
-    "qty": [1, 1, 1, 7, 1, 7, 1, 1, 4, 1, 1, 1],
+    "qty": [1, 1, 1, 7, 1, 1, 3, 3, 1, 1, 1, 4, 1, 1, 1],
     "notes": [
         "",
         "全8ページ分のWF",
         "個人・企業の入口分けレイアウト",
         "森林所有者/企業・団体/認定企業一覧/応募の流れ・書類DL/お知らせ一覧/お知らせ詳細/フォーム",
         "",
-        "下層デザインと同数",
+        "企業・団体(3制度を1ページに集約)",
+        "森林所有者/認定企業一覧/応募の流れ・書類DL",
+        "お知らせ一覧/お知らせ詳細/フォームページ",
+        "",
         "お知らせ一覧・詳細",
         "応募・問い合わせフォーム(書類添付可)",
         "森林所有者の流れ図1点+企業向け3制度の流れ図3点",
@@ -73,14 +79,17 @@ PLAN_B = {
     "title": "概算見積もり【B案:企業中心のストーリー重視プラン(ブランディング型)】",
     "pages": 10,
     "forms": 2,
-    "qty": [1, 1, 1, 9, 1, 9, 1, 2, 4, 1, 1, 1],
+    "qty": [1, 1, 1, 9, 1, 0, 6, 3, 1, 1, 2, 4, 1, 1, 1],
     "notes": [
         "",
         "全10ページ分のWF",
         "企業中心(企業3:森林所有者1)レイアウト",
         "3制度ページ×3/森林所有者/認定企業一覧/応募書類DL/お知らせ一覧/お知らせ詳細/フォーム ※3制度ページは同一テンプレ流用で数量圧縮可",
         "",
-        "下層デザインと同数",
+        "",
+        "3制度ページ×3(同一テンプレ)/森林所有者/認定企業一覧/応募書類DL",
+        "お知らせ一覧/お知らせ詳細/フォームページ",
+        "",
         "お知らせ一覧・詳細",
         "①相談フォーム ②申請書提出フォーム(書類一括添付可)",
         "3制度の図解3点+森林所有者の流れ図1点",
@@ -101,10 +110,10 @@ PREMISES = [
 
 # 見積シート内の固定行(1-indexed)
 DETAIL_START = 6            # 明細先頭行
-DETAIL_END = DETAIL_START + len(MASTER) - 1  # = 17
-ROW_SUBTOTAL = DETAIL_END + 1  # 18
-ROW_TAX = ROW_SUBTOTAL + 1     # 19
-ROW_TOTAL = ROW_TAX + 1        # 20
+DETAIL_END = DETAIL_START + len(MASTER) - 1  # = 20
+ROW_SUBTOTAL = DETAIL_END + 1  # 21
+ROW_TAX = ROW_SUBTOTAL + 1     # 22
+ROW_TOTAL = ROW_TAX + 1        # 23
 
 MONEY_PATTERN = '#,##0"円"'
 
@@ -254,9 +263,10 @@ def master_requests(sid):
     reqs.append(_fmt(sid, 0, 0, 1, 5, TITLE_FMT, "userEnteredFormat.textFormat"))
     # ヘッダー行(4行目 = index 3)
     reqs.append(_fmt(sid, 3, 0, 4, 5, HEADER_FMT, HEADER_FIELDS))
-    # 単価列 D(index 3)5〜16行 = index 4..16: 編集可 + 金額書式
-    reqs.append(_fmt(sid, 4, 3, 16, 4, EDITABLE_FMT, EDITABLE_FIELDS))
-    reqs.append(_money(sid, 4, 3, 16, 4))
+    # 単価列 D(index 3)明細行: 編集可 + 金額書式
+    d_end = 4 + len(MASTER)
+    reqs.append(_fmt(sid, 4, 3, d_end, 4, EDITABLE_FMT, EDITABLE_FIELDS))
+    reqs.append(_money(sid, 4, 3, d_end, 4))
     reqs.append({"updateSheetProperties": {
         "properties": {"sheetId": sid, "gridProperties": {"frozenRowCount": 4}},
         "fields": "gridProperties.frozenRowCount"}})
@@ -272,7 +282,7 @@ def estimate_requests(sid):
     # ヘッダー行(5行目 = index 4)
     reqs.append(_fmt(sid, 4, 0, 5, 7, HEADER_FMT, HEADER_FIELDS))
     d0 = DETAIL_START - 1          # index 5
-    d1 = DETAIL_END                # index 17 (exclusive end = 17 → 明細末尾行17含む)
+    d1 = DETAIL_END                # exclusive end → 明細末尾行を含む
     # 緑文字: 項目 B(1), 単位 D(3)・単価 E(4)
     reqs.append(_fmt(sid, d0, 1, d1, 2, GREEN_FMT, "userEnteredFormat.textFormat"))
     reqs.append(_fmt(sid, d0, 3, d1, 5, GREEN_FMT, "userEnteredFormat.textFormat"))
@@ -362,9 +372,9 @@ def verify_totals(sh):
     ws_b = sh.worksheet(SHEET_B)
     total_a = _num(ws_a, f"F{ROW_TOTAL}")
     total_b = _num(ws_b, f"F{ROW_TOTAL}")
-    print(f"A案 合計(税込): {total_a:,}円  (期待 1,738,000円) {'OK' if total_a == 1738000 else 'NG'}")
-    print(f"B案 合計(税込): {total_b:,}円  (期待 2,046,000円) {'OK' if total_b == 2046000 else 'NG'}")
-    return total_a == 1738000 and total_b == 2046000
+    print(f"A案 合計(税込): {total_a:,}円  (期待 1,529,000円) {'OK' if total_a == 1529000 else 'NG'}")
+    print(f"B案 合計(税込): {total_b:,}円  (期待 1,771,000円) {'OK' if total_b == 1771000 else 'NG'}")
+    return total_a == 1529000 and total_b == 1771000
 
 
 def link_test(sh):
