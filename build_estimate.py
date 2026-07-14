@@ -123,23 +123,33 @@ C_TOTAL_BG = rgb("fde9d9")
 
 
 # --- 認証 -------------------------------------------------------------------
+# spreadsheet_id: --spreadsheet-id > config.local.json > 環境変数 SPREADSHEET_ID
+# 認証キー: 環境変数 GOOGLE_SERVICE_ACCOUNT_JSON(JSON文字列) > credentials_path のファイル
 def load_config(cli_id):
     cfg = {}
     cfg_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.local.json")
     if os.path.exists(cfg_path):
         with open(cfg_path, encoding="utf-8") as f:
             cfg = json.load(f)
-    spreadsheet_id = cli_id or cfg.get("spreadsheet_id")
+    spreadsheet_id = cli_id or cfg.get("spreadsheet_id") or os.environ.get("SPREADSHEET_ID")
     creds_path = cfg.get("credentials_path", "credentials/service-account.json")
     if not spreadsheet_id or spreadsheet_id.startswith("Eiji"):
-        sys.exit("エラー: spreadsheet_id が未設定です。config.local.json に記入するか --spreadsheet-id で指定してください。")
-    if not os.path.exists(creds_path):
-        sys.exit(f"エラー: 認証キーが見つかりません: {creds_path}")
+        sys.exit("エラー: spreadsheet_id が未設定です。--spreadsheet-id / config.local.json / 環境変数 SPREADSHEET_ID のいずれかで指定してください。")
+    if not os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON") and not os.path.exists(creds_path):
+        sys.exit(f"エラー: 認証キーが見つかりません: {creds_path} (環境変数 GOOGLE_SERVICE_ACCOUNT_JSON でも指定可)")
     return spreadsheet_id, creds_path
 
 
 def open_spreadsheet(spreadsheet_id, creds_path):
-    creds = Credentials.from_service_account_file(creds_path, scopes=SCOPES)
+    creds_json = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON")
+    if creds_json:
+        try:
+            info = json.loads(creds_json)
+        except json.JSONDecodeError as e:
+            sys.exit(f"エラー: 環境変数 GOOGLE_SERVICE_ACCOUNT_JSON が JSON として解釈できません: {e}")
+        creds = Credentials.from_service_account_info(info, scopes=SCOPES)
+    else:
+        creds = Credentials.from_service_account_file(creds_path, scopes=SCOPES)
     gc = gspread.authorize(creds)
     return gc.open_by_key(spreadsheet_id)
 
