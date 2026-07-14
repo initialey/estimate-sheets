@@ -1,0 +1,4 @@
+credentials/
+venv/
+__pycache__/
+config.local.json

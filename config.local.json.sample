@@ -1,0 +1,4 @@
+{
+  "spreadsheet_id": "<Google スプレッドシートの URL /d/ と /edit の間の文字列>",
+  "credentials_path": "credentials/service-account.json"
+}
