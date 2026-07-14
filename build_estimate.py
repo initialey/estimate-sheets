@@ -90,6 +90,10 @@ PLAN_B = {
     ],
 }
 
+# A案・B案の見積明細からは除外する項目(単価マスタには残す)
+EXCLUDED_FROM_ESTIMATE = {1, 2, 3, 4}  # ディレクション・要件定義・進行管理/サイト設計・WF/TOP・下層ページデザイン
+VISIBLE_ITEMS = [(i, m) for i, m in enumerate(MASTER) if m["no"] not in EXCLUDED_FROM_ESTIMATE]
+
 PREMISES = [
     "<前提条件(要確認事項)>",
     "・原稿(テキスト)、写真、ロゴ、PDF資料はクライアント支給を前提としています。",
@@ -101,7 +105,7 @@ PREMISES = [
 
 # 見積シート内の固定行(1-indexed)
 DETAIL_START = 6            # 明細先頭行
-DETAIL_END = DETAIL_START + len(MASTER) - 1  # = 17
+DETAIL_END = DETAIL_START + len(VISIBLE_ITEMS) - 1  # = 13
 ROW_SUBTOTAL = DETAIL_END + 1  # 18
 ROW_TAX = ROW_SUBTOTAL + 1     # 19
 ROW_TOTAL = ROW_TAX + 1        # 20
@@ -182,17 +186,17 @@ def estimate_values(plan):
         [],
         ["No.", "項目", "数量", "単位", "単価", "金額", "備考"],
     ]
-    for idx, m in enumerate(MASTER):
-        mr = 5 + idx          # 単価マスタ内の対応行
+    for idx, (orig_i, m) in enumerate(VISIBLE_ITEMS):
+        mr = 5 + orig_i        # 単価マスタ内の対応行
         sr = DETAIL_START + idx  # このシート内の行
         rows.append([
             m["no"],
             f"=単価マスタ!B{mr}",
-            plan["qty"][idx],
+            plan["qty"][orig_i],
             f"=単価マスタ!C{mr}",
             f"=単価マスタ!D{mr}",
             f"=C{sr}*E{sr}",
-            plan["notes"][idx],
+            plan["notes"][orig_i],
         ])
     rows.append(["", "", "", "", "小計", f"=SUM(F{DETAIL_START}:F{DETAIL_END})", ""])
     rows.append(["", "", "", "", "消費税", f"=ROUND(F{ROW_SUBTOTAL}*0.1,0)", ""])
@@ -362,26 +366,26 @@ def verify_totals(sh):
     ws_b = sh.worksheet(SHEET_B)
     total_a = _num(ws_a, f"F{ROW_TOTAL}")
     total_b = _num(ws_b, f"F{ROW_TOTAL}")
-    print(f"A案 合計(税込): {total_a:,}円  (期待 1,738,000円) {'OK' if total_a == 1738000 else 'NG'}")
-    print(f"B案 合計(税込): {total_b:,}円  (期待 2,046,000円) {'OK' if total_b == 2046000 else 'NG'}")
-    return total_a == 1738000 and total_b == 2046000
+    print(f"A案 合計(税込): {total_a:,}円  (期待 858,000円) {'OK' if total_a == 858000 else 'NG'}")
+    print(f"B案 合計(税込): {total_b:,}円  (期待 1,034,000円) {'OK' if total_b == 1034000 else 'NG'}")
+    return total_a == 858000 and total_b == 1034000
 
 
 def link_test(sh):
-    """単価マスタのNo.1単価を+10,000して両案合計の連動を確認し、元に戻す。"""
+    """単価マスタのNo.5単価を+10,000して両案合計の連動を確認し、元に戻す。"""
     ws_m = sh.worksheet(SHEET_MASTER)
     ws_a = sh.worksheet(SHEET_A)
     ws_b = sh.worksheet(SHEET_B)
-    orig = _num(ws_m, "D5")
+    orig = _num(ws_m, "D9")
     before_a, before_b = _num(ws_a, f"F{ROW_TOTAL}"), _num(ws_b, f"F{ROW_TOTAL}")
     try:
-        ws_m.update(values=[[orig + 10000]], range_name="D5", value_input_option="USER_ENTERED")
+        ws_m.update(values=[[orig + 10000]], range_name="D9", value_input_option="USER_ENTERED")
         after_a, after_b = _num(ws_a, f"F{ROW_TOTAL}"), _num(ws_b, f"F{ROW_TOTAL}")
     finally:
-        ws_m.update(values=[[orig]], range_name="D5", value_input_option="USER_ENTERED")
+        ws_m.update(values=[[orig]], range_name="D9", value_input_option="USER_ENTERED")
     restored_a, restored_b = _num(ws_a, f"F{ROW_TOTAL}"), _num(ws_b, f"F{ROW_TOTAL}")
-    # No.1 は A・B とも数量1、税込なので +10,000×1×1.1 = +11,000 の変動を期待
-    print(f"連動テスト: 単価D5 {orig:,}→{orig+10000:,} で")
+    # No.5 は A・B とも数量1、税込なので +10,000×1×1.1 = +11,000 の変動を期待
+    print(f"連動テスト: 単価D9 {orig:,}→{orig+10000:,} で")
     print(f"  A案合計 {before_a:,} → {after_a:,} (差 {after_a-before_a:+,})")
     print(f"  B案合計 {before_b:,} → {after_b:,} (差 {after_b-before_b:+,})")
     print(f"  復元後 A={restored_a:,} B={restored_b:,} {'OK' if (restored_a, restored_b) == (before_a, before_b) else 'NG'}")
